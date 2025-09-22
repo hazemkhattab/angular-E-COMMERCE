@@ -1,0 +1,68 @@
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+        <p class="lead">We'd love to hear from you</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 p-4">
+                <form class="contact-form">
+                    <div class="mb-4">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter subject" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary px-5">
+                            <fa-icon [icon]="['fas', 'paper-plane']" class="me-2"></fa-icon>Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="row mt-5 g-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="contact-icon mb-3">
+                            <fa-icon [icon]="['fas', 'location-dot']"></fa-icon>
+                        </div>
+                        <h5 class="mb-2">Address</h5>
+                        <p class="text-muted">Nasr-City,Cairo,Egypt</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="contact-icon mb-3">
+                            <fa-icon [icon]="['fas', 'phone']"></fa-icon>
+                        </div>
+                        <h5 class="mb-2">Phone</h5>
+                        <p class="text-muted">01067817890</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="contact-icon mb-3">
+                            <fa-icon [icon]="['fas', 'envelope']"></fa-icon>
+                        </div>
+                        <h5 class="mb-2">Email</h5>
+                        <p class="text-muted">hazemkhattab01@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

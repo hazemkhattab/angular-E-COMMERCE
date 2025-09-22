@@ -1,0 +1,126 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('/images/login1.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 1;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.login-header h2 {
+  color: #273F4F;
+  font-weight: 600;
+}
+
+.login-form {
+  margin-top: 2rem;
+}
+
+.form-floating {
+  position: relative;
+}
+
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 1rem 0.75rem;
+  height: auto;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #FE7743;
+}
+
+.form-floating label {
+  padding: 1rem 0.75rem;
+}
+
+.btn-primary {
+  background-color: #FE7743 !important;
+  border-color: #FE7743 !important;
+  color: white !important;
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #e66a3a !important;
+  border-color: #e66a3a !important;
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  background-color: #ffa183 !important;
+  border-color: #ffa183 !important;
+  cursor: not-allowed;
+}
+
+.form-check-input {
+  border-color: #447D9B;
+}
+
+.form-check-input:checked {
+  background-color: #FE7743;
+  border-color: #FE7743;
+}
+
+.text-primary {
+  color: #FE7743 !important;
+}
+
+.text-primary:hover {
+  color: #e66a3a !important;
+}
+
+.text-danger {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .login-card {
+    padding: 2rem;
+  }
+
+  .login-header h2 {
+    font-size: 1.5rem;
+  }
+}

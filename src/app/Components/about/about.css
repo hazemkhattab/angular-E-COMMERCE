@@ -1,0 +1,42 @@
+.hero-section {
+    background-color: #273F4F;
+    color: white;
+    padding: 4rem 0 !important;
+}
+
+.hero-section .lead {
+    color: #D7D7D7 !important;
+}
+
+h2 {
+    color: #273F4F;
+    font-weight: 600;
+}
+
+.text-primary {
+    color: #FE7743 !important;
+}
+
+.lead {
+    color: #447D9B;
+    line-height: 1.8;
+}
+
+p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    background-color: #FE7743 !important;
+    border-color: #FE7743 !important;
+    color: white !important;
+    padding: 0.75rem 2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e66a3a !important;
+    border-color: #e66a3a !important;
+    transform: translateY(-2px);
+}

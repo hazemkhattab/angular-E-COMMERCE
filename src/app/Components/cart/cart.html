@@ -1,0 +1,84 @@
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Shopping Cart</h1>
+        <p class="lead">Review your selected items</p>
+    </div>
+</div>
+
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+
+      <div *ngIf="!(cartItems$ | async)?.length" class="alert alert-info">
+        Your cart is empty. <a routerLink="/products" class="alert-link">Continue shopping</a>
+      </div>
+
+      <div *ngIf="(cartItems$ | async)?.length" class="cart-items">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of cartItems$ | async">
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img [src]="item.images.length ? item.images[0] : 'assets/placeholder.jpg'" [alt]="item.title" class="cart-item-image me-3">
+                    <div>
+                      <h6 class="mb-0">{{item.title}}</h6>
+                      <small class="text-muted">{{item.category}}</small>
+                    </div>
+                  </div>
+                </td>
+                <td>${{item.price}}</td>
+                <td>
+                  <div class="quantity-controls">
+                    <button class="btn btn-sm btn-outline-secondary" (click)="updateQuantity(item, item.quantity - 1)">-</button>
+                    <span class="mx-2">{{item.quantity}}</span>
+                    <button class="btn btn-sm btn-outline-secondary" (click)="updateQuantity(item, item.quantity + 1)">+</button>
+                  </div>
+                </td>
+                <td>${{item.price * item.quantity}}</td>
+                <td>
+                  <button class="btn btn-danger btn-sm" (click)="removeFromCart(item)">
+                    <fa-icon [icon]="['fas', 'trash']" class="me-1"></fa-icon> Remove
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Cart summary -->
+        <div class="card mt-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Cart Summary</h5>
+              <button class="btn btn-outline-danger" (click)="clearCart()">
+                Clear Cart
+              </button>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between">
+              <span>Total Items:</span>
+              <span>{{getTotalItems()}} items</span>
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+              <span>Total Amount:</span>
+              <span class="h5 mb-0">${{getTotal() | number:'1.2-2'}}</span>
+            </div>
+            <button class="btn btn-primary w-100 mt-3" (click)="checkout()">
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
