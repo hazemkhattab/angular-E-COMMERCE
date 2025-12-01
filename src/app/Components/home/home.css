@@ -121,6 +121,7 @@
 /* Product Carousel Styles */
 .product-image-wrapper .carousel {
   height: 100%;
+  width: 100%;
 }
 
 .product-image-wrapper .carousel-inner {

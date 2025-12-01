@@ -11,7 +11,34 @@
             <div class="card shadow-lg border-0">
                 <div class="row g-0">
                     <div class="col-md-6 p-4 d-flex align-items-center justify-content-center bg-light">
-                        <img class="img-fluid rounded" [src]="ProductDetails.images" [alt]="ProductDetails.title" />
+                        @if (ProductDetails.images && ProductDetails.images.length > 0) {
+                            <div [id]="'productDetailsCarousel'" class="carousel slide w-100" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    @for (img of ProductDetails.images; track $index) {
+                                        <div class="carousel-item" [class.active]="$index === 0">
+                                            <img [src]="img" class="d-block w-100 rounded product-detail-image" [alt]="ProductDetails.title + ' image ' + ($index + 1)">
+                                        </div>
+                                    }
+                                </div>
+                                @if (ProductDetails.images.length > 1) {
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#productDetailsCarousel" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon"></span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#productDetailsCarousel" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon"></span>
+                                    </button>
+                                }
+                                @if (ProductDetails.images.length > 1) {
+                                    <div class="carousel-indicators">
+                                        @for (img of ProductDetails.images; track $index) {
+                                            <button type="button" data-bs-target="#productDetailsCarousel" [attr.data-bs-slide-to]="$index" [class.active]="$index === 0"></button>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        } @else {
+                            <img class="img-fluid rounded" src="assets/placeholder.jpg" [alt]="ProductDetails.title" />
+                        }
                     </div>
                     <div class="col-md-6 p-4">
                         <div class="card-body">

@@ -17,14 +17,63 @@
 }
 
 .product-image-wrapper {
-  height: 200px;
+  aspect-ratio: 1/1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
   overflow: hidden;
 }
 
 .product-image {
   width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Product Carousel Styles */
+.product-image-wrapper .carousel {
   height: 100%;
-  object-fit: cover;
+}
+
+.product-image-wrapper .carousel-inner {
+  height: 100%;
+  max-height: none;
+  display: flex;
+  align-items: center;
+}
+
+.product-image-wrapper .carousel-item {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.product-image-wrapper .carousel-control-prev,
+.product-image-wrapper .carousel-control-next {
+  width: 25%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-image-wrapper .carousel-control-next {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.3), transparent);
+}
+
+.product-card:hover .carousel-control-prev,
+.product-card:hover .carousel-control-next {
+  opacity: 1;
+}
+
+.product-image-wrapper .carousel-control-prev-icon,
+.product-image-wrapper .carousel-control-next-icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .product-title {

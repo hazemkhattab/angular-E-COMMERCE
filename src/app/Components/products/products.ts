@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HoverBgDirective } from '../../hover-bg';
 import { HttpClient } from '@angular/common/http';
+import { CartService } from '../../services/cart.service';
 
 
 
@@ -17,10 +18,15 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './products.css'
 })
 export class Product implements OnInit {
-  ProductsService = inject(ProductsService)
-    products: Iproduct[] = [];
+  ProductsService = inject(ProductsService);
+  cartService = inject(CartService);
+  products: Iproduct[] = [];
   
   ngOnInit(): void {
     this.ProductsService.getAllProducts().subscribe((res: any) =>(this.products = res.products));
+  }
+
+  addToCart(product: Iproduct) {
+    this.cartService.addToCart(product);
   }
 }
